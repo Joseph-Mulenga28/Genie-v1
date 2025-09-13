@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Genie Admin</title>
+</head>
+<body>
+    <h1>👑 Admin Panel</h1>
+    <a href="/admin/logout">Logout</a>
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username">
+        <button type="submit" name="action" value="add">Add Paid User</button>
+        <button type="submit" name="action" value="remove">Remove Paid User</button>
+    </form>
+
+    <h3>Paid Users:</h3>
+    <ul>
+        {% for user in paid_users %}
+        <li>{{ user }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

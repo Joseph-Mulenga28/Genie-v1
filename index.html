@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Genie Chatbot</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; text-align: center; }
+        #chatbox { width: 60%; margin: 30px auto; padding: 20px; background: white; border-radius: 10px; }
+        .message { margin: 10px; padding: 10px; border-radius: 5px; }
+        .user { background: #d1e7dd; text-align: right; }
+        .bot { background: #f8d7da; text-align: left; }
+    </style>
+</head>
+<body>
+    <h1>🤖 Genie Chatbot</h1>
+    <p><b>Logged in as:</b> <span id="usernameDisplay">guest</span></p>
+    <input type="text" id="usernameInput" placeholder="Enter username" style="padding:5px;">
+    <button onclick="setUsername()">Set Username</button>
+
+    <div id="chatbox"></div>
+    <input type="text" id="userInput" placeholder="Type a message..." style="width:60%;padding:10px;">
+    <button onclick="sendMessage()">Send</button>
+
+    <script>
+        async function setUsername() {
+            let name = document.getElementById("usernameInput").value.trim();
+            if (!name) return;
+            let res = await fetch("/setuser", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({username: name})
+            });
+            let data = await res.json();
+            document.getElementById("usernameDisplay").innerText = data.username;
+        }
+
+        async function sendMessage() {
+            let input = document.getElementById("userInput");
+            let message = input.value.trim();
+            if (!message) return;
+
+            let chatbox = document.getElementById("chatbox");
+            chatbox.innerHTML += `<div class="message user">${message}</div>`;
+            input.value = "";
+
+            let response = await fetch("/chat", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({message: message})
+            });
+            let data = await response.json();
+            chatbox.innerHTML += `<div class="message bot">${data.reply}</div>`;
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
